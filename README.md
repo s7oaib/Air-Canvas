@@ -1,73 +1,104 @@
-# React + TypeScript + Vite
+# Air Canvas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Draw in the air with your hand. Air Canvas is a browser-based creative workspace that uses your webcam and MediaPipe hand tracking to turn natural hand gestures into a responsive digital canvas—no stylus or touchscreen required.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Real-time hand tracking powered by MediaPipe Hands
+- Gesture-based drawing, erasing, and canvas controls
+- Mouse fallback mode for use without a camera
+- Adjustable brush color and size with quick presets
+- Undo and redo history
+- PNG export with standard and Retina-resolution options
+- Automatic canvas persistence in `localStorage`
+- Optional camera preview and hand-landmark overlay
+- Onboarding flow, accessibility-focused high-contrast mode, and responsive layout
 
-## React Compiler
+## Gesture controls
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Gesture | Action |
+| --- | --- |
+| Point with your index finger | Move the canvas cursor |
+| Pinch thumb and index finger | Draw or interact |
+| Fist | Erase |
+| Open palm | Pause interaction |
+| Fast horizontal hand movement | Wipe the canvas |
 
-## Expanding the ESLint configuration
+The exact gesture thresholds can be adjusted from the settings panel.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Keyboard shortcuts
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Shortcut | Action |
+| --- | --- |
+| `D` | Select draw mode |
+| `E` | Select erase mode |
+| `1` / `2` / `3` | Select brush presets |
+| `Ctrl` + `Z` | Undo |
+| `Ctrl` + `Y` or `Ctrl` + `Shift` + `Z` | Redo |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+- A modern browser with webcam support for hand tracking
+
+### Install
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Start the development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Open the local URL printed by Vite. Allow camera access to use hand tracking, or choose mouse-only mode from the permission screen.
+
+### Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+### Quality checks
+
+```bash
+npm run lint
+```
+
+## Privacy
+
+Camera input is processed in the browser for hand tracking. Air Canvas stores drawing data and preferences locally in your browser; it does not include a server-side account or cloud-sync layer.
+
+## Project structure
+
+```text
+src/
+├── components/   React UI and canvas components
+├── engine/       Gesture classification, smoothing, and stroke rendering
+├── hooks/        MediaPipe, drawing, and persistence hooks
+├── store/        Zustand canvas and settings state
+├── types/        Shared TypeScript types and gesture definitions
+└── utils/        Permissions, persistence, and PNG export helpers
+```
+
+## Tech stack
+
+- React
+- TypeScript
+- Vite
+- MediaPipe Hands
+- Zustand
+
+## Contributing
+
+Issues and pull requests are welcome. Before opening a pull request, run the build and lint checks locally and describe the user-facing change clearly.
+
+## License
+
+Air Canvas is licensed under the [MIT License](LICENSE).
