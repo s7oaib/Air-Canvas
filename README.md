@@ -1,6 +1,9 @@
 # 🎨 Air Canvas
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://air-canvas-inky.vercel.app)
+
+🚀 **[Try the Live Demo](https://air-canvas-inky.vercel.app)**
 
 Draw in the air using your hand. A premium browser-based creative workspace powered by **webcam gesture tracking** and **MediaPipe**—no stylus, touchscreen, or external hardware required.
 
