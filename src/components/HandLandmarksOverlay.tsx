@@ -115,8 +115,8 @@ export const HandLandmarksOverlay: React.FC<HandLandmarksOverlayProps> = ({
     for (let i = 0; i < lm.length; i++) {
       const pos = toPixel(lm[i]);
       const color = getLandmarkColor(i);
-      const isTip = FINGERTIP_INDICES.includes(i);
-      const isWrist = i === LandmarkIndex.WRIST;
+      const isTip = (FINGERTIP_INDICES as number[]).includes(i);
+      const isWrist = i === (LandmarkIndex.WRIST as number);
       const radius = isTip ? 5 : isWrist ? 4 : 3;
 
       // Outer glow for tips

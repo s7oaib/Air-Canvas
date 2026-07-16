@@ -18,6 +18,7 @@ import { GestureIndicator } from './components/GestureIndicator';
 import { HandNotDetected } from './components/HandNotDetected';
 import { SettingsPanel } from './components/SettingsPanel';
 import { ExportModal } from './components/ExportModal';
+import { LandingPage } from './components/LandingPage';
 import { useMediaPipe } from './hooks/useMediaPipe';
 import { useGestureClassifier } from './hooks/useGestureClassifier';
 import { useAutoSave } from './hooks/useAutoSave';
@@ -27,10 +28,10 @@ import { requestCameraAccess, stopMediaStream } from './utils/permissions';
 import { GestureType } from './types/gestures';
 import type { NormalizedLandmark } from './types/gestures';
 
-type AppState = 'permission' | 'loading' | 'ready';
+type AppState = 'landing' | 'permission' | 'loading' | 'ready';
 
 const App: React.FC = () => {
-  const [appState, setAppState] = useState<AppState>('permission');
+  const [appState, setAppState] = useState<AppState>('landing');
   const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
@@ -41,7 +42,7 @@ const App: React.FC = () => {
   
   const landmarksRef = useRef<NormalizedLandmark[] | null>(null);
   const noHandTimerRef = useRef<number>(0);
-  const noHandTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const noHandTimeoutRef = useRef<any>(null);
   
   const highContrast = useSettingsStore((s) => s.highContrast);
   const showCameraFeed = useSettingsStore((s) => s.showCameraFeed);
@@ -65,7 +66,7 @@ const App: React.FC = () => {
     noHandTimerRef.current = 0;
     if (noHandTimeoutRef.current) {
       clearTimeout(noHandTimeoutRef.current);
-      noHandTimeoutRef.current = undefined;
+      noHandTimeoutRef.current = null;
     }
     
     processLandmarks(landmarks);
@@ -124,6 +125,15 @@ const App: React.FC = () => {
     }
   }, [onboardingCompleted]);
 
+  const handleBackToLanding = useCallback(() => {
+    stopMediaStream(cameraStream);
+    setCameraStream(null);
+    setVideoElement(null);
+    setUseMouseInput(false);
+    setShowOnboarding(false);
+    setAppState('landing');
+  }, [cameraStream]);
+
   const handleOnboardingComplete = useCallback(() => {
     setShowOnboarding(false);
     setOnboardingCompleted(true);
@@ -170,8 +180,12 @@ const App: React.FC = () => {
   }, [highContrast]);
 
   // ── Render ──
+  if (appState === 'landing') {
+    return <LandingPage onEnterWorkshop={() => setAppState('permission')} />;
+  }
+
   if (appState === 'permission') {
-    return <PermissionScreen onAllowCamera={handleAllowCamera} onUseMouseOnly={handleMouseOnly} error={cameraError} />;
+    return <PermissionScreen onAllowCamera={handleAllowCamera} onUseMouseOnly={handleMouseOnly} onBackToLanding={handleBackToLanding} error={cameraError} />;
   }
 
   return (
@@ -193,7 +207,7 @@ const App: React.FC = () => {
       />
 
       {/* Toolbar */}
-      <Toolbar />
+      <Toolbar onBackToLanding={handleBackToLanding} />
 
       {/* Gesture Indicator */}
       {!useMouseInput && <GestureIndicator gesture={displayGesture} />}

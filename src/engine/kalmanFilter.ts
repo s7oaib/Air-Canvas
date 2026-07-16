@@ -66,10 +66,16 @@ export class LandmarkSmoother {
   private filters: KalmanFilter1D[][] = [];
   private initialized = false;
 
+  private processNoise: number;
+  private measurementNoise: number;
+
   constructor(
-    private processNoise: number = 0.008,
-    private measurementNoise: number = 0.1
-  ) {}
+    processNoise: number = 0.008,
+    measurementNoise: number = 0.1
+  ) {
+    this.processNoise = processNoise;
+    this.measurementNoise = measurementNoise;
+  }
 
   /**
    * Smooth an array of 21 landmarks.

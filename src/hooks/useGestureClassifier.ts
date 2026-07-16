@@ -116,7 +116,7 @@ export function useGestureClassifier(
           if (store.isDrawing) {
             store.endStroke();
           }
-          if (result.type !== GestureType.PAUSE) {
+          if ((result.type as string) !== GestureType.PAUSE) {
             store.setPaused(false);
           }
           break;

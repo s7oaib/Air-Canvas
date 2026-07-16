@@ -8,7 +8,11 @@ import { useCanvasStore } from '../store/canvasStore';
 import { useSettingsStore } from '../store/settingsStore';
 import { COLOR_PALETTE, BRUSH_PRESETS, MIN_BRUSH_SIZE, MAX_BRUSH_SIZE } from '../types/canvas';
 
-export const Toolbar: React.FC = () => {
+interface ToolbarProps {
+  onBackToLanding: () => void;
+}
+
+export const Toolbar: React.FC<ToolbarProps> = ({ onBackToLanding }) => {
   const activeTool = useCanvasStore((s) => s.activeTool);
   const activeColor = useCanvasStore((s) => s.activeColor);
   const brushWidth = useCanvasStore((s) => s.brushWidth);
@@ -26,6 +30,15 @@ export const Toolbar: React.FC = () => {
 
   return (
     <div className="toolbar glass-panel" id="toolbar" role="toolbar" aria-label="Drawing tools">
+      <button
+        className="workshop-back-btn"
+        onClick={onBackToLanding}
+        aria-label="Back to Air Canvas landing page"
+        id="btn-back-to-landing"
+      >
+        <span aria-hidden="true">←</span> Back
+      </button>
+
       {/* Drawing Tools */}
       <div className="toolbar-section">
         <span className="toolbar-section-label">Tools</span>

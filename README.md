@@ -1,104 +1,125 @@
-# Air Canvas
+# 🎨 Air Canvas
 
-Draw in the air with your hand. Air Canvas is a browser-based creative workspace that uses your webcam and MediaPipe hand tracking to turn natural hand gestures into a responsive digital canvas—no stylus or touchscreen required.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Features
+Draw in the air using your hand. A premium browser-based creative workspace powered by **webcam gesture tracking** and **MediaPipe**—no stylus, touchscreen, or external hardware required.
 
-- Real-time hand tracking powered by MediaPipe Hands
-- Gesture-based drawing, erasing, and canvas controls
-- Mouse fallback mode for use without a camera
-- Adjustable brush color and size with quick presets
-- Undo and redo history
-- PNG export with standard and Retina-resolution options
-- Automatic canvas persistence in `localStorage`
-- Optional camera preview and hand-landmark overlay
-- Onboarding flow, accessibility-focused high-contrast mode, and responsive layout
+Air Canvas uses local, high-performance hand landmark detection to translate natural gestures into real-time strokes. Engineered with custom Kalman filtering to eliminate jitter and optimized with an elegant, accessibility-minded glassmorphic interface, it offers a seamless creative experience right in your browser.
 
-## Gesture controls
+---
 
-| Gesture | Action |
-| --- | --- |
-| Point with your index finger | Move the canvas cursor |
-| Pinch thumb and index finger | Draw or interact |
-| Fist | Erase |
-| Open palm | Pause interaction |
-| Fast horizontal hand movement | Wipe the canvas |
+## ✨ Features
 
-The exact gesture thresholds can be adjusted from the settings panel.
+- 🖐️ **Zero-Latency Hand Tracking**: Powered by Google MediaPipe Hands running locally in your browser.
+- 🪄 **Adaptive Kalman Filtering**: Custom smoothing algorithms eliminate pointer jitter without introducing drag or latency.
+- 🎨 **Natural Gestures**: Intuitively draw, erase, pause, or wipe the canvas using natural hand poses.
+- 🖱️ **Dual-Mode Input**: Seamless fallback to standard mouse, trackpad, or touchscreen input if camera permissions are unavailable.
+- ⚡ **Creative Controls**: Adjustable brush colors, custom palette picker, and live brush size customization with quick presets.
+- 🔄 **State History**: Robust undo and redo system to easily correct mistakes.
+- 💾 **Automatic Persistence**: Drawing state and settings are preserved in `localStorage` so you never lose your progress.
+- 🚀 **Retina PNG Export**: High-resolution PNG exports tailored for both standard and high-density screens.
+- 👁️ **Visual Accessibility**: High-contrast mode, clean keyboard indicators, and optional camera-feed overlay with hand Landmark visualization.
 
-## Keyboard shortcuts
+---
 
-| Shortcut | Action |
-| --- | --- |
-| `D` | Select draw mode |
-| `E` | Select erase mode |
-| `1` / `2` / `3` | Select brush presets |
-| `Ctrl` + `Z` | Undo |
-| `Ctrl` + `Y` or `Ctrl` + `Shift` + `Z` | Redo |
+## 🖐️ Gesture Control Schema
 
-## Getting started
+For the best experience, position your hand roughly 1–2 feet from your webcam in a well-lit area.
+
+| Gesture | Action | Description |
+| :--- | :--- | :--- |
+| **Point Index Finger** ☝️ | **Canvas Cursor** | Move the cursor without drawing (hover state). |
+| **Pinch Thumb & Index** 🤏 | **Draw / Interact** | Draw lines or press toolbar buttons. |
+| **Fist** ✊ | **Erase** | Turns your cursor into an eraser. |
+| **Open Palm** ✋ | **Pause Interaction** | Lock the canvas input while adjusting settings. |
+| **Fast Swipe** 🧹 | **Clear Canvas** | Quick horizontal wrist motion to wipe the screen. |
+
+> [!NOTE]
+> You can fine-tune detection thresholds, tracking sensitivity, and dominant hand mappings in the **Settings Panel**.
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Key | Action |
+| :--- | :--- |
+| <kbd>D</kbd> | Switch to **Draw Mode** |
+| <kbd>E</kbd> | Switch to **Erase Mode** |
+| <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> | Select **Brush Size Presets** (Small / Medium / Large) |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd> | **Undo** last action |
+| <kbd>Ctrl</kbd> + <kbd>Y</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> | **Redo** action |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18 or newer
-- npm
-- A modern browser with webcam support for hand tracking
+- **Node.js**: `v18.0.0` or newer
+- **npm** or **yarn** / **pnpm**
+- A modern web browser with a webcam connected.
 
-### Install
+### Installation
 
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/s7oaib/Air-Canvas.git
+   cd Air-Canvas
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Spin up the local development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open the local address printed by Vite (typically `http://localhost:5173`) in your browser.
+
+---
+
+## 🛠️ Build & Verification
+
+To build for production:
 ```bash
-npm install
-```
-
-### Start the development server
-
-```bash
-npm run dev
-```
-
-Open the local URL printed by Vite. Allow camera access to use hand tracking, or choose mouse-only mode from the permission screen.
-
-### Production build
-
-```bash
+# Build & type-check
 npm run build
+
+# Preview production build locally
 npm run preview
 ```
 
-### Quality checks
-
+To run the linter:
 ```bash
 npm run lint
 ```
 
-## Privacy
+---
 
-Camera input is processed in the browser for hand tracking. Air Canvas stores drawing data and preferences locally in your browser; it does not include a server-side account or cloud-sync layer.
-
-## Project structure
+## 📂 Project Architecture
 
 ```text
 src/
-├── components/   React UI and canvas components
-├── engine/       Gesture classification, smoothing, and stroke rendering
-├── hooks/        MediaPipe, drawing, and persistence hooks
-├── store/        Zustand canvas and settings state
-├── types/        Shared TypeScript types and gesture definitions
-└── utils/        Permissions, persistence, and PNG export helpers
+├── components/   # React UI controls, toolbar, permission screens, overlays
+├── engine/       # Hand landmark smoothing (Kalman) and gesture classification
+├── hooks/        # MediaPipe integration, auto-save state, canvas lifecycle hooks
+├── store/        # Zustand state stores for canvas settings and histories
+├── types/        # Shared TypeScript interfaces and gesture definitions
+└── utils/        # Canvas export helpers, browser permissions, local persistence
 ```
 
-## Tech stack
+---
 
-- React
-- TypeScript
-- Vite
-- MediaPipe Hands
-- Zustand
+## 🔒 Privacy & Safety
 
-## Contributing
+- **100% Client-Side Processing**: Camera data is processed entirely inside your browser's local sandbox. No video feed, image frames, or user tracking data are ever transmitted to external servers.
+- **Local Storage**: Drawings and preferences are stored exclusively on your device via standard browser storage APIs.
 
-Issues and pull requests are welcome. Before opening a pull request, run the build and lint checks locally and describe the user-facing change clearly.
+---
 
-## License
+## 📄 License
 
-Air Canvas is licensed under the [MIT License](LICENSE).
+This project is licensed under the terms of the MIT License. See the [LICENSE](LICENSE) file for details.
